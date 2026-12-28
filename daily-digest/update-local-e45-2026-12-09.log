@@ -1,0 +1,283 @@
+
+> growbuddy@1.16.0 update:local
+> node scripts/update-local.cjs --install-dir D:\GrowBuddy
+
+═══════════════════════════════════════════
+  宝贝快长大 本地安装更新
+  版本：1.16.0
+  模式：NSIS 静默安装（失败自动回退快速覆盖）
+  测试：类型检查 + 单元测试
+  安装目录：D:\GrowBuddy
+═══════════════════════════════════════════
+
+🔍 运行类型检查...
+
+$ npm run typecheck
+
+> growbuddy@1.16.0 typecheck
+> tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.mobile.json
+
+
+🧪 运行单元测试...
+
+$ npm test
+
+> growbuddy@1.16.0 test
+> vitest run
+
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mE:/products/宝贝快长大[39m
+
+ [32m✓[39m src/shared/db/mappers.test.ts [2m([22m[2m45 tests[22m[2m)[22m[90m 54[2mms[22m[39m
+ [32m✓[39m src/shared/fragments/fragments.test.ts [2m([22m[2m33 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/daily.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/badges.test.ts [2m([22m[2m28 tests[22m[2m)[22m[90m 69[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/habits.test.ts [2m([22m[2m27 tests[22m[2m)[22m[90m 168[2mms[22m[39m
+(node:44440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/renderer/src/lib/study.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/rewards.test.ts [2m([22m[2m49 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32m✓[39m src/shared/ai/ai.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32m✓[39m src/main/db/repository.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 620[2mms[22m[39m
+   [33m[2m✓[22m[39m repository[2m > [22m批量数据：1200 条打卡与 600 条记账在分块删除下保持正确且不慢 [33m359[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/devices.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/progress.test.ts [2m([22m[2m26 tests[22m[2m)[22m[90m 189[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/habitTemplate.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/checkins.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/main/tvcast/schedule.test.ts [2m([22m[2m24 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/ledger.test.ts [2m([22m[2m25 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/shared/sync/merge.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/main/homebridge/ai.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/storage.test.ts [2m([22m[2m29 tests[22m[2m)[22m[90m 106[2mms[22m[39m
+ [32m✓[39m src/main/tvcast/frame.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/goals.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/hardware/progress.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 47[2mms[22m[39m
+ [32m✓[39m src/main/homebridge/actions.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 50[2mms[22m[39m
+ [32m✓[39m src/main/homebridge/server.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1364[2mms[22m[39m
+   [33m[2m✓[22m[39m HomeBridgeServer[2m > [22m执行 1KB 限制、30 次/分钟限流和严格事件白名单 [33m621[2mms[22m[39m
+ [32m✓[39m src/shared/sync/applyRedemptionOp.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/penalties.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 62[2mms[22m[39m
+(node:46840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/shared/profile.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/main/db/legacy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 151[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/seed.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/growth.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/streakRepair.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/star.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 42[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/python.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/allowance.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+stderr | src/shared/theme/theme.test.ts > 主题解析 > 版本不足时返回 null
+[theme] 主题包 block-world 被丢弃，已回落默认主题：要求应用版本 ≥ 1.15.9，当前 1.15.0（应用版本 1.15.0）
+
+stderr | src/shared/theme/theme.test.ts > 主题解析 > 非法输入回落到基准主题
+[theme] 主题包 oops 被丢弃，已回落默认主题：缺少 name；缺少 version；缺少 vars（应用版本 1.16.0）
+
+stderr | src/shared/theme/theme.test.ts > 主题包被丢弃时的告警 > 校验失败会带上具体错误并回落默认主题
+[theme] 主题包 broken-theme 被丢弃，已回落默认主题：变量 surface 的值格式无法识别：0 3px 0 #cdc4aa（应用版本 1.16.0）
+
+stderr | src/shared/theme/theme.test.ts > 主题包被丢弃时的告警 > 同一个问题只报一次，避免反复渲染刷日志
+[theme] 主题包 broken-theme 被丢弃，已回落默认主题：变量名不合法：BAD KEY（应用版本 1.16.0）
+
+stderr | src/shared/theme/theme.test.ts > 主题包被丢弃时的告警 > 应用版本低于 minAppVersion 也会告警
+[theme] 主题包 block-world 被丢弃，已回落默认主题：要求应用版本 ≥ 1.15.9，当前 1.0.0（应用版本 1.0.0）
+
+ [32m✓[39m src/shared/theme/theme.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/packs/hardware/content.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 95[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/poetry.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 819[2mms[22m[39m
+   [33m[2m✓[22m[39m 古诗词内容包结构[2m > [22m所有诗句都能标注拼音 [33m593[2mms[22m[39m
+ [32m✓[39m src/main/ai/gateway.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 138[2mms[22m[39m
+ [32m✓[39m src/main/backup/plan.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/imaging/analysis.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/main/homebridge/store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/assistant/chat.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/shared/quotes.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 88[2mms[22m[39m
+ [32m✓[39m src/shared/sync/habitsSync.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/growthRecognize.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/shared/sync/applyStudyOp.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/shared/ai/phase2.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/pets/growth.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/shared/sync/snapshot.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/shared/ai/study.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/medalFinance.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/shared/ai/chat.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/insightPolicy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/main/artifacts/manifest.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/habitsSync.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 60[2mms[22m[39m
+ [32m✓[39m src/main/updater/policy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/main/tvsetup/adb.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/parentGuide.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/schedule.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/main/tvsetup/scan.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 170[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/hardware/validate.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 73[2mms[22m[39m
+ [32m✓[39m src/mobile/src/lib/screenTime.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/timer.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/tokenUsage.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 66[2mms[22m[39m
+ [32m✓[39m src/main/ai/config.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 117[2mms[22m[39m
+ [32m✓[39m src/shared/ai/nudge.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/shared/recordings.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/main/tvcast/board.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/codeOutput.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/medalAdjust.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/tetris.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/cast.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/catalog.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/studySchedule.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/poets.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/badgesCivil.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/main/db/restore.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 125[2mms[22m[39m
+ [32m✓[39m src/main/mi/tv.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/constants.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/hardware/oshw.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/snake.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/merge2048.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/main/tvcast/dlna.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/labels.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/memory.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/main/mi/mina.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/renderer/src/components/hardware/helpers.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/minesweeper.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/gomoku.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/main/sync/media.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 113[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/epics/pinyin.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m src/main/logFiles.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/games/logic/sliding.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/parentIdle.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/renderer/src/components/hardware/WiringDiagram.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/renderer/src/lib/display.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/mobile/src/lib/mediaName.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/mobile/src/lib/format.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/shared/version.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/main/cloudsync/transfer.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/renderer/src/components/PixelIcon.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 130[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m100 passed[39m[22m[90m (100)[39m
+[2m      Tests [22m [1m[32m1038 passed[39m[22m[90m (1038)[39m
+[2m   Start at [22m 18:07:13
+[2m   Duration [22m 23.67s[2m (transform 52.53s, setup 0ms, collect 79.04s, tests 6.55s, environment 60ms, prepare 52.02s)[22m
+
+
+🛑 结束正在运行的应用进程...
+  已结束 GrowBuddy.exe
+
+🏗️  构建应用...
+
+$ npm run build
+
+> growbuddy@1.16.0 build
+> electron-vite build
+
+[36mvite v5.4.21 [32mbuilding SSR bundle for production...[36m[39m
+transforming...
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[32m✓[39m 225 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) E:/products/宝贝快长大/src/main/mi/tv.ts is dynamically imported by E:/products/宝贝快长大/src/main/tvsetup/scan.ts but also statically imported by E:/products/宝贝快长大/src/main/camera/rtsp.ts, E:/products/宝贝快长大/src/main/index.ts, E:/products/宝贝快长大/src/main/mi/index.ts, E:/products/宝贝快长大/src/main/mi/mina.ts, E:/products/宝贝快长大/src/main/tvcast/index.ts, dynamic import will not move module into another chunk.
+
+[2mout/main/[22m[36m_commonjsHelpers-DHfMLFPC.js  [39m[1m[2m    0.21 kB[22m[1m[22m
+[2mout/main/[22m[36mtoken-util-C_91IKJe.js        [39m[1m[2m    0.98 kB[22m[1m[22m
+[2mout/main/[22m[36mtoken-C9BXJeUG.js             [39m[1m[2m    3.26 kB[22m[1m[22m
+[2mout/main/[22m[36mindex.js                      [39m[1m[33m1,281.08 kB[39m[22m
+[32m✓ built in 4.71s[39m
+[36mvite v5.4.21 [32mbuilding SSR bundle for production...[36m[39m
+transforming...
+[32m✓[39m 1 modules transformed.
+rendering chunks...
+[2mout/preload/[22m[36mindex.js  [39m[1m[2m14.15 kB[22m[1m[22m
+[32m✓ built in 49ms[39m
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[plugin:vite:resolve] [plugin vite:resolve] Module "fs" has been externalized for browser compatibility, imported by "E:/products/宝贝快长大/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin:vite:resolve] [plugin vite:resolve] Module "crypto" has been externalized for browser compatibility, imported by "E:/products/宝贝快长大/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[32m✓[39m 395 modules transformed.
+rendering chunks...
+[2m../../out/renderer/[22m[32mindex.html                             [39m[1m[2m     5.93 kB[22m[1m[22m
+[2m../../out/renderer/[22m[32massets/imaging.worker-DHJF6Dbg.js      [39m[1m[2m   326.40 kB[22m[1m[22m
+[2m../../out/renderer/[22m[32massets/opencv-CJjf7C-y.js              [39m[1m[2m14,736.02 kB[22m[1m[22m
+[2m../../out/renderer/[22m[35massets/index-Cj0UzkI5.css              [39m[1m[2m   628.49 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/web-1sE7E1_I.js                 [39m[1m[2m     1.02 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/web-DjCKagHj.js                 [39m[1m[2m     1.58 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/snake-UPHVX50C.js               [39m[1m[2m     5.64 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/memory-D3bZK1zw.js              [39m[1m[2m     6.02 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/blockly-Dho2WHyi.js             [39m[1m[2m     6.15 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/sliding-B2JZLOOR.js             [39m[1m[2m     6.99 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/game2048-CSYAqWLw.js            [39m[1m[2m     7.01 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/gomoku-Bb82_ph0.js              [39m[1m[2m     7.06 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/minesweeper-CYK0i92m.js         [39m[1m[2m     9.18 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/tetris-PVQ4yqEz.js              [39m[1m[2m    11.53 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/web-Bx4AyPqM.js                 [39m[1m[2m    14.21 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/web-BYAFi-Y0.js                 [39m[1m[2m    18.69 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/esm-B8ofhmP1.js                 [39m[1m[2m    23.16 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/python-Cln--S3H.js              [39m[1m[2m    36.51 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/zh-hans-B67xt29C.js             [39m[1m[2m    81.43 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/blocks-CoVso_nN.js              [39m[1m[2m    90.15 kB[22m[1m[22m
+[2m../../out/renderer/[22m[36massets/blockly_compressed-DlsVdTTW.js  [39m[1m[33m   934.34 kB[39m[22m
+[2m../../out/renderer/[22m[36massets/PetViewer-MYvbvRPB.js           [39m[1m[33m 1,400.70 kB[39m[22m
+[2m../../out/renderer/[22m[36massets/index-D5Fs79vr.js               [39m[1m[33m 3,800.94 kB[39m[22m
+[2m../../out/renderer/[22m[36massets/phaser.esm-BlzTU4dh.js          [39m[1m[33m 5,822.40 kB[39m[22m
+[32m✓ built in 38.10s[39m
+
+📦 打包 NSIS 安装包...
+
+$ npx electron-builder --win
+  • electron-builder  version=26.18.0 os=10.0.26200
+  • loaded configuration  file=package.json ("build" field)
+  • skipped dependencies rebuild  reason=npmRebuild is set to false
+  • packaging       platform=win32 arch=x64 electron=45.6.2 appOutDir=release\win-unpacked
+  • downloaded      label=electron progress=100%
+  • directory rename failed, retrying  src=release\win-unpacked.tmp dest=release\win-unpacked code=EPERM
+  • directory rename failed, retrying  src=release\win-unpacked.tmp dest=release\win-unpacked code=EPERM
+  • directory rename failed, retrying  src=release\win-unpacked.tmp dest=release\win-unpacked code=EPERM
+  • directory rename failed, retrying  src=release\win-unpacked.tmp dest=release\win-unpacked code=EPERM
+  • directory rename failed, retrying  src=release\win-unpacked.tmp dest=release\win-unpacked code=EPERM
+  • directory rename failed repeatedly; falling back to copy+delete  src=release\win-unpacked.tmp dest=release\win-unpacked
+  • downloaded electron zip extracted successfully  output=E:\products\宝贝快长大\release\win-unpacked
+  • searching for node modules  pm=npm searchDir=E:\products\宝贝快长大
+  ⨯ UNKNOWN: unknown error, open 'E:\products\宝贝快长大\release\win-unpacked\GrowBuddy.exe'  failedTask=build stackTrace=Error: UNKNOWN: unknown error, open 'E:\products\宝贝快长大\release\win-unpacked\GrowBuddy.exe'
+    at open (node:internal/fs/promises:639:25)
+    at writeFile (node:internal/fs/promises:1222:14)
+    at addWinAsarIntegrity (E:\products\宝贝快长大\node_modules\app-builder-lib\src\electron\electronWin.ts:40:3)
+    at beforeCopyExtraFiles (E:\products\宝贝快长大\node_modules\app-builder-lib\src\electron\ElectronFramework.ts:62:7)
+    at WinPackager.doPack (E:\products\宝贝快长大\node_modules\app-builder-lib\src\platformPackager.ts:327:7)
+    at WinPackager.pack (E:\products\宝贝快长大\node_modules\app-builder-lib\src\platformPackager.ts:167:5)
+    at Packager.doBuild (E:\products\宝贝快长大\node_modules\app-builder-lib\src\packager.ts:539:11)
+    at executeFinally (E:\products\宝贝快长大\node_modules\builder-util\src\promise.ts:12:14)
+    at Packager.build (E:\products\宝贝快长大\node_modules\app-builder-lib\src\packager.ts:459:31)
+    at executeFinally (E:\products\宝贝快长大\node_modules\builder-util\src\promise.ts:12:14)
+node:child_process:991
+    throw err;
+    ^
+
+Error: Command failed: npx electron-builder --win
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execSync (node:child_process:988:15)
+    at run (E:\products\宝贝快长大\scripts\update-local.cjs:81:3)
+    at main (E:\products\宝贝快长大\scripts\update-local.cjs:419:5)
+    at Object.<anonymous> (E:\products\宝贝快长大\scripts\update-local.cjs:437:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 37356,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.23.2

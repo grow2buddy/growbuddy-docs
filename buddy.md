@@ -1,6 +1,6 @@
 # GrowBuddy（小芽主页）· 桌面与手机端说明
 
-> 状态：**已实现并安装到本地**（应用 `1.21.0`，数据 `schemaVersion = 32`）。
+> 状态：**已实现并安装到本地**（应用 `1.24.0`，数据 `schemaVersion = 34`）。
 > 本文合并并取代原《GrowBuddy 首页实现方案》（`buddy-home-plan.md`）及其设计稿截图，方案里仍然有效的口径全部保留在下面。
 > 适用端：桌面 `src/renderer`、Android 轻量端 `src/mobile`、云端 `server`。
 
@@ -38,7 +38,27 @@
 - `.buddy-starters { margin-block: auto }`，让建议卡在竖向上居中，不贴顶。
 - 消息气泡 `max-width: min(78%, 680px)`；输入条贴底。
 
-### 1.4 已移除（勿复活）
+### 1.4 每日打卡小结（v1.24.0）
+
+孩子每天第一次进 GrowBuddy，小芽先把近期情况说一遍——不用孩子自己翻卡片数数。
+
+- **生成器**：`src/shared/buddy/summary.ts` 的 `buildBuddyDailySummary({ childId, today, childName, activities, checkins, holidays, days })`，窗口默认 `SUMMARY_DAYS = 7`。纯函数、只读本地数据，**不调模型**，离线也出。
+- **一份统计、四份文案**：
+
+  | 字段 | 用在哪 | 样子 |
+  | --- | --- | --- |
+  | `headline` | 气泡标题 | 12 月 30 日 周三的小结 |
+  | `chat` | 对话里的小结正文 | 标题 + 最多 5 条「·」要点（今日进度、近 7 天次数与天数、连续几天、最稳项目、和上一个七天比、本周周目标） |
+  | `brief` | 小芽气泡 | ≤20 字，例如「今天还剩 2 项，7 天打卡 3 次。」 |
+  | `speech` | TTS 口语 | 2～3 句短句，例如「今天还剩 1 项。这 7 天打卡 4 次。比上周多 3 次。」 |
+
+  `stats` 同步给出结构化数字：今日完成 / 总数 / 剩余、窗口内打卡次数与活跃天数、与上一个七天的差值、当前连续天数、最稳项目（名称 + 次数 + 连续）、本周周目标完成数。
+- **口径**：补签（`checkin.repair`）不计次数、也不参与「最稳项目」评选；已归档项目不进分母；别的孩子的数据不进来（按 `childId` 隔离）；本周周目标一项都没完成时说中性句「本周 N 项周目标都还差一点」，不数落孩子。
+- **投递去重**（`src/renderer/src/lib/buddy/dailyBrief.ts`）：对话侧认固定消息 id `buddy-daily-<YYYY-MM-DD>`（`dailyBriefMessageId`），配 `shouldDeliverDailyBrief({ childId, date, hasMessage })` 判断该不该插；本地再用 `localStorage` 的 `growbuddy-daily-brief-v1:<chat|sprout>:<childId>` 分 scope 记已投递。所以同一天刷新、切页签、换孩子再换回来都不重复，第二天自动换新日期。
+- **聊天侧**（`BuddyChatPanel`）：等对话记录加载完才判定，把小结当成小芽的一条普通消息插进列表；当天只有这一条时，今日安排卡完整展开、列表停在顶部，底部快捷提问压成紧凑 chips（`is-brief`），不会出现小结被顶到最底部、中间空一大片。
+- **小芽侧**（`SproutCompanion`）：每天第一次露面延迟 2.4 秒播报，气泡里只放 `brief`，900ms 后把 `speech` 交给 TTS。静音、免打扰时段、当天主动气泡额度用完时**不播，也不记「已播」**，下次露面还能补上。
+
+### 1.5 已移除（勿复活）
 
 - 伙伴页专属主题壳层：大圆头像行 `.buddy-hero-row` + 硬编码欢迎气泡 + 装饰场景（`shared/sprout/BuddyScene.tsx` 与配套场景图已删除，全仓无引用）。
 - 右侧窄面板的作品秀 / 勋章秀轮播（同一时刻只渲染一页的那套）。
@@ -83,6 +103,8 @@
 - 底栏首位 `'buddy'`「GrowBuddy」；`BuddyScreen` 只用一屏聊天，不挂任何秀面板。
 - `src/mobile/src/buddy.css` 与桌面共用同一套色板 / 圆角 / 描边：顶栏「GrowBuddy」标题、大问候、5 张带 hint 建议卡、两行 compact 安排卡（单行塞长文案会中文截断，已回退为两行 grid）、贴底消息、打字动画、候选胶囊。
 - 对话记录：`src/mobile/src/lib/buddyChat.ts`（本地记录 + `postBuddyChat` / `postBuddyTranscribe` / `buddyErrorText`）。
+- **每日小结与桌面同一套**：生成器还是 `shared/buddy/summary.ts`，判重还是 `dailyBrief.ts`。`BuddyScreen` 用 `recordLoaded` 标记等记录读完，`briefedKeyRef` 保证一次渲染只投一次；小结消息进了列表后给线程加 `is-brief`，`src/mobile/src/buddy.css` 里 `.buddy-chat-thread.is-brief { margin-top: 0 }` 让内容贴顶（否则手机高度小，小结会被 `margin-top: auto` 顶到底部、上面空一大片）。
+- **手机小芽也会每天播一次**：`src/mobile/src/components/SproutCompanion.tsx` 用 `briefedDate` / `briefScheduled` / `briefTimer` / `briefSpeakTimer` 四个 ref 管当天那一次，和桌面一样先过 `isQuiet`（静音、免打扰）与 `canBubble`（气泡额度）两道闸门；组件卸载时 cleanup 若发现还没真正播出去，会把 `fired` 标记回滚，下次露面还能补。语音走 `/v1/sprout/speak`，电脑离线只出气泡不出声。
 - 链路：手机 → `POST /v1/sprout/chat`、`/v1/sprout/transcribe`（`server/src/routes/sprout.ts`，设备配对鉴权、每分钟限流、电脑离线返回 503「电脑没有连上」）→ 主进程 `cloudsync` 的 `sprout-chat` / `sprout-transcribe` → 桌面小芽。手机端失败时回落到点按式交互，不阻塞。
 
 ## 6. 主题：只剩两套可收集世界
@@ -103,8 +125,9 @@
 ## 8. 验证
 
 - `npm run typecheck`：渲染端、手机端、主进程三套通过。
-- `npm test`：全量单测通过，含本轮新增用例——年级进上下文、练习题补答、候选点选才落库、孩子端计时改候选、主题免费可用、看板时间窗（左闭右开 / 跨夜 / `start === end`）。
-- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.21.0` 启动正常。
+- `npm test`：全量单测通过，含本轮新增用例——年级进上下文、练习题补答、候选点选才落库、孩子端计时改候选、主题免费可用、看板时间窗（左闭右开 / 跨夜 / `start === end`）；v1.24.0 另加每日小结生成（8 例）与投递去重（4 例）。
+- e2e：`e2e/buddy-daily-brief.e2e.test.ts`（桌面点进 GrowBuddy 看小结与紧凑布局）、`e2e/mobile-daily-brief.e2e.test.ts`（`dist-mobile` + Chromium 手机视口、拦 `/v1/*` 冒充中转）。
+- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.24.0` 启动正常。
 - 界面核对：1654×1078、1280×900、1024×800 桌面真机窗口 + 手机 390×844 预览。
 
 ## 9. 待办
@@ -123,4 +146,4 @@
 | `npm run dev:mobile` | 手机端开发 `http://127.0.0.1:5181` |
 | `npm run update:local` | 打包并装到 `D:\GrowBuddy`（可加 `--quick` / `--skip-test` / `--no-launch`） |
 
-数据位置：`%APPDATA%\GrowBuddy\growup.db`（schema v32）。
+数据位置：`%APPDATA%\GrowBuddy\growup.db`（schema v34）。

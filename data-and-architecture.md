@@ -76,25 +76,26 @@ AppData（打卡 / 周目标 / 学习 / 公约修复）
 
 ## 数据库表
 
-共 41 张表（`src/shared/db/schema.ts`）：
+共 47 张表（`src/shared/db/schema.ts`，`SCHEMA_VERSION = 34`）：
 
 | 分类 | 表 |
 | --- | --- |
 | 元信息 | `meta`、`settings` |
-| 孩子与打卡 | `children`、`activities`、`checkins` |
+| 孩子与打卡 | `children`、`activities`、`checkins`、`day_exemptions` |
 | 目标 | `goals` |
-| 记账 | `ledger`、`ledger_allowances` |
+| 记账 | `ledger`、`ledger_allowances`、`wallets`、`transfers` |
 | 勋章 | `rules`、`awards`、`badge_rounds`、`medal_adjustments` |
 | 奖励与兑换 | `rewards`、`redemptions` |
 | 养成 | `pets`、`pet_memories`、`pet_dex`、`pet_adventures`、`chapter_claims` |
 | 主题与碎片 | `fragment_states` |
 | 计时器 | `timers`、`timer_presets` |
-| 史诗 | `epic_enrollments`、`epic_stage_records` |
+| 史诗 | `epic_enrollments`、`epic_stage_records`、`recite_attempts` |
 | 录屏 | `recordings` |
 | 智能硬件 | `hw_events`、`hw_drafts` |
 | 习惯提醒 | `habit_rules`、`habit_observations` |
 | 成长档案 | `growth_metrics`、`growth_measurements`、`growth_moments` |
 | 作业与学习 | `study_homework`、`study_scores`、`study_knowledge` |
+| 星能 | `star_energy_states`、`star_energy_logs` |
 | 智能助手 | `memories`、`assistant_tasks`、`task_runs`、`insights`、`token_usage` |
 | 角色语音 | `voice_heard` |
 
@@ -107,6 +108,12 @@ AppData（打卡 / 周目标 / 学习 / 公约修复）
 养成数据见 [养成小屋](pets.md)：`pets` 保存每只养成物的 `id`、`childId`、`speciesId`、`name`、`stageIndex`、`exp`、`mood`、`lastCareDate`、`careToday`、`createdAt`、`redemptionId`；领养记为 `redemptions` 中 `type = 'companion'` 的兑换（`redemptions` 增加 `speciesId`），撤销该兑换时级联删除对应养成物。物种定义是代码常量（`src/shared/pets/catalog.ts`，渲染层的 `lib/pets/catalog.ts` 只是转出口），不入库。
 
 声音图鉴的收集进度在 `voice_heard`：每个孩子一行（`childId` 主键），`keys` 是 `role|textHash` 的 JSON 数组，只存弱标识、不存台词原文；台词表变化时旧 key 自然失效，不影响读取。写入由 `AppData.voiceHeard` 走同一套全量同步（`saveAppData` 按 `childId` upsert），详见 [角色语音包](voice-pack.md)。
+
+古诗脱稿背诵的**逐次流水**在 `recite_attempts`（v31 建表）：每次录音一行，记总分、准确度 / 流畅度 / 完整度、过关线与是否过关、第几次录音、错字数量与明细、关联录音 `recordingId`、评测方与来源，供历史成绩与错字回看；`epic_stage_records.recite` 仍保留该关卡「最近一次」的快照，两者并存。
+
+零花钱可以分账户：`wallets` 是每个孩子的钱包（名称、emoji、颜色、是否默认、归档与排序），`transfers` 记账户之间 / 孩子之间的转账（含作废人 `voidedBy` 与时间），流水本身仍在 `ledger`。
+
+每日打卡小结**不建表、不落库**：`shared/buddy/summary.ts` 每次由 `checkins` / `activities` / `goals` 现算，「今天说过了没有」只记在渲染层 `localStorage`（`growbuddy-daily-brief-v1:<chat|sprout>:<childId>`），所以旧库不需要迁移，删掉这条记录也只是可能多说一次。
 
 常用索引：打卡按孩子+日期、记账按孩子+日期、勋章按孩子+规则、史诗记录按孩子+史诗、任务执行按任务+日期等。
 

@@ -2,7 +2,7 @@
 
 [返回文档索引](README.md)
 
-用于日常交付（当前基线 1.20.2）：代码里的数据表、孩子端页签、家长中心页签、勋章规则类型，以及硬件 / 固件进度发生变化时，按本清单同步文档，避免数量、索引与实现再次漂移。本清单只管文档；`schema.ts`、`mappers.ts`、`repository.ts`、`types.ts` 等代码同步仍按开发规范执行。
+用于日常交付（当前基线 1.24.0，`schemaVersion = 34`）：代码里的数据表、孩子端页签、家长中心页签、勋章规则类型，以及硬件 / 固件进度发生变化时，按本清单同步文档，避免数量、索引与实现再次漂移。本清单只管文档；`schema.ts`、`mappers.ts`、`repository.ts`、`types.ts` 等代码同步仍按开发规范执行。
 
 ## 变更与必改文件
 
@@ -32,7 +32,16 @@
 rg -o 'CREATE TABLE IF NOT EXISTS "[a-z_]+"' src/shared/db/schema.ts | sort -u | wc -l
 ```
 
-当前基线为 41 张表（不含 `ensureColumn` 使用的 `${table}` 模板）。
+当前基线为 47 张表（`SCHEMA_VERSION = 34`，不含 `ensureColumn` 使用的 `${table}` 模板）。
+
+### 1.1 新增孩子端能力（不改表、不改页签、不加勋章类型）
+
+1. `docs/features.md`：对应功能章节正文；「功能全景」表格是否要补该模块的孩子端 / 家长端一行。
+2. 独立文档：GrowBuddy 页与每日小结改 `docs/buddy.md`，小芽的出场、播报、语音改 `docs/sprout.md`，手机端改 `docs/mobile.md`。
+3. `docs/usage.md`：孩子实际怎么用（入口、第一次进来看到什么、按钮点哪个）。
+4. `README.md`（主仓）：「功能亮点」对应 bullet；手机端能力清单在快速开始后的技术栈说明里。
+5. `docs/README.md`：索引里该文档的描述要不要补一句（文档数量与演示段数没变就不用改）。
+6. 顺手核对被改文档顶部的版本 / schema 口径，别只改正文。
 
 ### 2. 加孩子端页签
 

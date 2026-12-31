@@ -1,6 +1,6 @@
 # GrowBuddy（小芽主页）· 桌面与手机端说明
 
-> 状态：**已实现并安装到本地**（应用 `1.25.0`，数据 `schemaVersion = 35`）。
+> 状态：**已实现并安装到本地**（应用 `1.25.1`，数据 `schemaVersion = 35`）。
 > 本文合并并取代原《GrowBuddy 首页实现方案》（`buddy-home-plan.md`）及其设计稿截图，方案里仍然有效的口径全部保留在下面。
 > 适用端：桌面 `src/renderer`、Android 轻量端 `src/mobile`、云端 `server`。
 
@@ -57,6 +57,8 @@
 - **投递去重**（`src/renderer/src/lib/buddy/dailyBrief.ts`）：对话侧认固定消息 id `buddy-daily-<YYYY-MM-DD>`（`dailyBriefMessageId`），配 `shouldDeliverDailyBrief({ childId, date, hasMessage })` 判断该不该插；本地再用 `localStorage` 的 `growbuddy-daily-brief-v1:<chat|sprout>:<childId>` 分 scope 记已投递。所以同一天刷新、切页签、换孩子再换回来都不重复，第二天自动换新日期。
 - **聊天侧**（`BuddyChatPanel`）：等对话记录加载完才判定，把小结当成小芽的一条普通消息插进列表；当天只有这一条时，今日安排卡完整展开、列表停在顶部，底部快捷提问压成紧凑 chips（`is-brief`），不会出现小结被顶到最底部、中间空一大片。
 - **小芽侧**（`SproutCompanion`）：每天第一次露面延迟 2.4 秒播报（先让进页面的问候露面），气泡里只放 `brief`，900ms 后把 `speech` 交给 TTS。免打扰时段、家长关掉「引导」、当天主动气泡额度用完时**整段不播也不记「已播」**，换个时段还能补；静音或角色声音关掉时气泡照出、只是不出声。手机端同一套判定。
+- **和节庆彩蛋的先后**：生日 / 新年 / 儿童节 / 开学 / 暑假这类彩蛋（`shared/voice/easter.ts`，一天一次）遇到「小结还没播」时让路——彩蛋延后到 12 秒再说，小结仍然 2.4 秒先出，别让彩蛋在 2.6 秒把刚接上的小结顶掉。
+- **播报卡住时的兜底**：`useSproutVoice` 里给「我在说…」加了 4 秒看门狗——TTS 合成迟迟不回来（断网、云端超时）时先把文字气泡放回来，避免孩子只看到「我在说…」却读不到内容；合成晚到仍会补播。
 
 ### 1.5 已移除（勿复活）
 
@@ -127,7 +129,7 @@
 - `npm run typecheck`：渲染端、手机端、主进程三套通过。
 - `npm test`：全量单测通过，含本轮新增用例——年级进上下文、练习题补答、候选点选才落库、孩子端计时改候选、主题免费可用、看板时间窗（左闭右开 / 跨夜 / `start === end`）；v1.24.0 另加每日小结生成（8 例）与投递去重（4 例）。
 - e2e：`e2e/buddy-daily-brief.e2e.test.ts`（桌面点进 GrowBuddy 看小结与紧凑布局）、`e2e/mobile-daily-brief.e2e.test.ts`（`dist-mobile` + Chromium 手机视口、拦 `/v1/*` 冒充中转）。
-- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.25.0` 启动正常。
+- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.25.1` 启动正常。
 - 界面核对：1654×1078、1280×900、1024×800 桌面真机窗口 + 手机 390×844 预览。
 
 ## 9. 待办

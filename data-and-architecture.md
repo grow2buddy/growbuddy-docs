@@ -113,9 +113,13 @@ AppData（打卡 / 周目标 / 学习 / 公约修复）
 
 零花钱可以分账户：`wallets` 是每个孩子的钱包（名称、emoji、颜色、是否默认、归档与排序），`transfers` 记账户之间 / 孩子之间的转账（含作废人 `voidedBy` 与时间），流水本身仍在 `ledger`。
 
+旧账本迁入会补期初余额：`trg_ledger_no_negative_insert` 这条触发器禁止支出把钱包刷成负数，而很早的 `data.json` 里可能只有支出没有收入。`normalizeWalletData` 迁入时会按钱包算一次净额，负数就补一条 `id = lopen_<walletId>` 的期初收入（`note` 写「历史账目补齐（迁入时自动生成）」），并把它排到账本最前面，保证「先有余额、再花钱」的插入顺序；同一条数据重复归一化不会补第二条。
+
+全量写入顺序也受触发器约束：`saveAppData` 按「孩子 → 钱包 → 账目 / 零花钱规则 / 转账」的固定次序 upsert（`src/shared/db/repository.ts` 的 `WRITE_ORDER`），否则一次导入旧数据时 `ledger` 早于 `wallets` 落库，会报 `ledger_wallet_invalid`。
+
 每日打卡小结**不建表、不落库**：`shared/buddy/summary.ts` 每次由 `checkins` / `activities` / `goals` 现算，「今天说过了没有」只记在渲染层 `localStorage`（`growbuddy-daily-brief-v1:<chat|sprout>:<childId>`），所以旧库不需要迁移，删掉这条记录也只是可能多说一次。
 
-打卡项目可以只给某个孩子做：`activities` 新增 `childIds`（TEXT + JSON 数组，v35 补列），空或缺省表示全家共用，非空就只对列出的孩子生效。判定统一走 `src/shared/activityScope.ts`——`activityAppliesToChild(activity, childId)` 在没传孩子时一律返回 `true`，避免家长视角把项目漏掉；`normalizeActivityChildIds` 在表单保存时把「全选」和「一个都没选」都归一成 `undefined`（= 全家）。这是纯加列升级，老数据不用回填。
+打卡项目可以只给某个孩子做：`activities` 新增 `childIds`（TEXT + JSON 数组，v35 补列），空或缺省表示全家共用，非空就只对列出的孩子生效。判定统一走 `src/shared/activityScope.ts`——`activityAppliesToChild(activity, childId)` 在没传孩子时一律返回 `true`，避免家长视角把项目漏掉；`normalizeActivityChildIds` 在表单保存时把「全选」和「一个都没选」都归一成 `undefined`（= 全家）。这是纯加列升级，老数据不用回填。删孩子档案时 `purgeChildData` 会把该孩子从各项目的 `childIds` 里摘掉，摘空了就回归全家共用，避免留下谁都看不见的幽灵项目。
 
 常用索引：打卡按孩子+日期、记账按孩子+日期、勋章按孩子+规则、史诗记录按孩子+史诗、任务执行按任务+日期等。
 

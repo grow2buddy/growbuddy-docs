@@ -76,7 +76,7 @@ AppData（打卡 / 周目标 / 学习 / 公约修复）
 
 ## 数据库表
 
-共 47 张表（`src/shared/db/schema.ts`，`SCHEMA_VERSION = 34`）：
+共 47 张表（`src/shared/db/schema.ts`，`SCHEMA_VERSION = 35`）：
 
 | 分类 | 表 |
 | --- | --- |
@@ -114,6 +114,8 @@ AppData（打卡 / 周目标 / 学习 / 公约修复）
 零花钱可以分账户：`wallets` 是每个孩子的钱包（名称、emoji、颜色、是否默认、归档与排序），`transfers` 记账户之间 / 孩子之间的转账（含作废人 `voidedBy` 与时间），流水本身仍在 `ledger`。
 
 每日打卡小结**不建表、不落库**：`shared/buddy/summary.ts` 每次由 `checkins` / `activities` / `goals` 现算，「今天说过了没有」只记在渲染层 `localStorage`（`growbuddy-daily-brief-v1:<chat|sprout>:<childId>`），所以旧库不需要迁移，删掉这条记录也只是可能多说一次。
+
+打卡项目可以只给某个孩子做：`activities` 新增 `childIds`（TEXT + JSON 数组，v35 补列），空或缺省表示全家共用，非空就只对列出的孩子生效。判定统一走 `src/shared/activityScope.ts`——`activityAppliesToChild(activity, childId)` 在没传孩子时一律返回 `true`，避免家长视角把项目漏掉；`normalizeActivityChildIds` 在表单保存时把「全选」和「一个都没选」都归一成 `undefined`（= 全家）。这是纯加列升级，老数据不用回填。
 
 常用索引：打卡按孩子+日期、记账按孩子+日期、勋章按孩子+规则、史诗记录按孩子+史诗、任务执行按任务+日期等。
 

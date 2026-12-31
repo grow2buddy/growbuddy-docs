@@ -1,6 +1,6 @@
 # GrowBuddy（小芽主页）· 桌面与手机端说明
 
-> 状态：**已实现并安装到本地**（应用 `1.24.0`，数据 `schemaVersion = 34`）。
+> 状态：**已实现并安装到本地**（应用 `1.25.0`，数据 `schemaVersion = 35`）。
 > 本文合并并取代原《GrowBuddy 首页实现方案》（`buddy-home-plan.md`）及其设计稿截图，方案里仍然有效的口径全部保留在下面。
 > 适用端：桌面 `src/renderer`、Android 轻量端 `src/mobile`、云端 `server`。
 
@@ -127,7 +127,7 @@
 - `npm run typecheck`：渲染端、手机端、主进程三套通过。
 - `npm test`：全量单测通过，含本轮新增用例——年级进上下文、练习题补答、候选点选才落库、孩子端计时改候选、主题免费可用、看板时间窗（左闭右开 / 跨夜 / `start === end`）；v1.24.0 另加每日小结生成（8 例）与投递去重（4 例）。
 - e2e：`e2e/buddy-daily-brief.e2e.test.ts`（桌面点进 GrowBuddy 看小结与紧凑布局）、`e2e/mobile-daily-brief.e2e.test.ts`（`dist-mobile` + Chromium 手机视口、拦 `/v1/*` 冒充中转）。
-- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.24.0` 启动正常。
+- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.25.0` 启动正常。
 - 界面核对：1654×1078、1280×900、1024×800 桌面真机窗口 + 手机 390×844 预览。
 
 ## 9. 待办
@@ -146,4 +146,4 @@
 | `npm run dev:mobile` | 手机端开发 `http://127.0.0.1:5181` |
 | `npm run update:local` | 打包并装到 `D:\GrowBuddy`（可加 `--quick` / `--skip-test` / `--no-launch`） |
 
-数据位置：`%APPDATA%\GrowBuddy\growup.db`（schema v34）。
+数据位置：`%APPDATA%\GrowBuddy\growup.db`（schema v35）。

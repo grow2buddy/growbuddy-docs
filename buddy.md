@@ -1,6 +1,6 @@
 # GrowBuddy（小芽主页）· 桌面与手机端说明
 
-> 状态：**已实现并安装到本地**（应用 `1.25.1`，数据 `schemaVersion = 35`）。
+> 状态：**已实现并安装到本地**（应用 `1.25.2`，数据 `schemaVersion = 35`）。
 > 本文合并并取代原《GrowBuddy 首页实现方案》（`buddy-home-plan.md`）及其设计稿截图，方案里仍然有效的口径全部保留在下面。
 > 适用端：桌面 `src/renderer`、Android 轻量端 `src/mobile`、云端 `server`。
 
@@ -107,7 +107,9 @@
 - 对话记录：`src/mobile/src/lib/buddyChat.ts`（本地记录 + `postBuddyChat` / `postBuddyTranscribe` / `buddyErrorText`）。
 - **每日小结与桌面同一套**：生成器还是 `shared/buddy/summary.ts`，判重还是 `dailyBrief.ts`。`BuddyScreen` 用 `recordLoaded` 标记等记录读完，`briefedKeyRef` 保证一次渲染只投一次；小结消息进了列表后给线程加 `is-brief`，`src/mobile/src/buddy.css` 里 `.buddy-chat-thread.is-brief { margin-top: 0 }` 让内容贴顶（否则手机高度小，小结会被 `margin-top: auto` 顶到底部、上面空一大片）。
 - **手机小芽也会每天播一次**：`src/mobile/src/components/SproutCompanion.tsx` 用 `briefedDate` / `briefScheduled` / `briefTimer` / `briefSpeakTimer` 四个 ref 管当天那一次，和桌面一样先过 `isQuiet`（静音、免打扰）与 `canBubble`（气泡额度）两道闸门；组件卸载时 cleanup 若发现还没真正播出去，会把 `fired` 标记回滚，下次露面还能补。语音走 `/v1/sprout/speak`，电脑离线只出气泡不出声。
+- **语音卡住的兜底（v1.25.2）**：手机 `speak()` 把 `voicePhase` 置成 `speaking` 后气泡会换成「我在说…」，但 `postJson` / `audio.play()` 在弱网、音频通道被别的 App 占着时会一直不回调，文字气泡就永久消失、麦克风一起被 disabled。现在 `SproutCompanion` 里挂了 `speakGuard`（4 秒 `setTimeout`），到点把 `speaking` 拉回 `idle` 先把文字放回来；`finally` 与卸载 cleanup 都会 clear，语音晚到仍照常接着播。桌面端同一套兜底。
 - 链路：手机 → `POST /v1/sprout/chat`、`/v1/sprout/transcribe`（`server/src/routes/sprout.ts`，设备配对鉴权、每分钟限流、电脑离线返回 503「电脑没有连上」）→ 主进程 `cloudsync` 的 `sprout-chat` / `sprout-transcribe` → 桌面小芽。手机端失败时回落到点按式交互，不阻塞。
+- **平板是同一份产物**（`src/mobile`，无独立平板代码）：只是响应式断点不同（`styles.css` 760px、`polish.css` 820px，`isTabletFormFactor()` 在 `src/mobile/src/lib/sync.ts`）。v1.25.2 修掉 `.app-main` 底部留白不足——底栏 `.tabbar` 是 `position:fixed`（约 78px + 10px 底距），原来只留 32/40/44px，最后一行打卡卡片被压在栏下点不到；现为基础 `calc(104px + env(safe-area-inset-bottom))`、760px 断点 `108px`、平板断点 `112px`。手机端 `src/mobile/src/lib` / `screens` 里没有节庆彩蛋，所以「彩蛋顶掉小结」这条只在桌面存在。
 
 ## 6. 主题：只剩两套可收集世界
 
@@ -128,8 +130,8 @@
 
 - `npm run typecheck`：渲染端、手机端、主进程三套通过。
 - `npm test`：全量单测通过，含本轮新增用例——年级进上下文、练习题补答、候选点选才落库、孩子端计时改候选、主题免费可用、看板时间窗（左闭右开 / 跨夜 / `start === end`）；v1.24.0 另加每日小结生成（8 例）与投递去重（4 例）。
-- e2e：`e2e/buddy-daily-brief.e2e.test.ts`（桌面点进 GrowBuddy 看小结与紧凑布局）、`e2e/mobile-daily-brief.e2e.test.ts`（`dist-mobile` + Chromium 手机视口、拦 `/v1/*` 冒充中转）。
-- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.25.1` 启动正常。
+- e2e：`e2e/buddy-daily-brief.e2e.test.ts`（桌面点进 GrowBuddy 看小结与紧凑布局）、`e2e/mobile-daily-brief.e2e.test.ts`（`dist-mobile` + Chromium 手机视口、拦 `/v1/*` 冒充中转）、`e2e/mobile-scope.e2e.test.ts`（v1.25.2：手机 390×844 与平板 1024×768 双视口验「按孩子限定的打卡项目」与切孩子互换）。`npm run test:ui` 已把 `npm run build:mobile` 前置，避免漏建 `dist-mobile` 时 mobile 用例直接失败。
+- `npm run update:local`：已装到 `D:\GrowBuddy`，`1.25.2` 启动正常（asar SHA256 与 `release\win-unpacked` 一致）。
 - 界面核对：1654×1078、1280×900、1024×800 桌面真机窗口 + 手机 390×844 预览。
 
 ## 9. 待办
@@ -149,3 +151,4 @@
 | `npm run update:local` | 打包并装到 `D:\GrowBuddy`（可加 `--quick` / `--skip-test` / `--no-launch`） |
 
 数据位置：`%APPDATA%\GrowBuddy\growup.db`（schema v35）。
+

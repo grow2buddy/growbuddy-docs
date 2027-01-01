@@ -2,7 +2,7 @@
 
 [返回文档索引](README.md)
 
-用于日常交付（当前基线 1.25.2，`schemaVersion = 35`）：代码里的数据表、孩子端页签、家长中心页签、勋章规则类型，以及硬件 / 固件进度发生变化时，按本清单同步文档，避免数量、索引与实现再次漂移。本清单只管文档；`schema.ts`、`mappers.ts`、`repository.ts`、`types.ts` 等代码同步仍按开发规范执行。
+用于日常交付（当前基线 1.25.3，`schemaVersion = 35`）：代码里的数据表、孩子端页签、家长中心页签、勋章规则类型，以及硬件 / 固件进度发生变化时，按本清单同步文档，避免数量、索引与实现再次漂移。本清单只管文档；`schema.ts`、`mappers.ts`、`repository.ts`、`types.ts` 等代码同步仍按开发规范执行。
 
 ## 变更与必改文件
 
@@ -90,4 +90,5 @@ rg -o 'CREATE TABLE IF NOT EXISTS "[a-z_]+"' src/shared/db/schema.ts | sort -u |
 - [ ] `docs/README.md` 中所有相对链接指向真实文件；已落地能力不再标「规划中」。
 - [ ] `hardware/README.md` 与 `hardware/docs/phase1-display-reminder.md` 的编译 / 烧录 / 上板状态一致；语音等分项按各自文档范围写明「已验收 / 待验收」，顶部状态与 §14 实机验收记录一致，§13 历史快照已标注。
 - [ ] 新增或移动文档后，「返回文档索引」与 `docs/README.md` 索引同步更新。
+
 

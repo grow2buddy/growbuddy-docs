@@ -246,7 +246,7 @@ GrowBuddy（宝贝快长大）是面向小学生家庭的「课外打卡 + 勋�
 
 - 米家小爱音箱：打卡提醒、打卡成功/新勋章/目标完成播报、计时器播报。
 - 自动关电视：计时到点关闭已选择的米家电视。
-- 电视投屏：到点把今日打卡情况以 4K 视频推到小米/红米电视，打卡后自动刷新。投屏看板（`src/main/tvcast/board.ts` 的 `buildFrameChildren`）与电视端 JSON（`src/main/tvlink/board.ts`）都只统计这个孩子适用的项目，`items` 与完成度总数各算各的；原生 Android TV 端（`android/tvapp`）直接渲染 payload 的 `items`，因此天然按孩子过滤，v1.25.2 补了这两条链路的单测。
+- 电视投屏：到点把今日打卡情况以 4K 视频推到小米/红米电视，打卡后自动刷新。投屏看板（`src/main/tvcast/board.ts` 的 `buildFrameChildren`）与电视端 JSON（`src/main/tvlink/board.ts`）都只统计这个孩子适用的项目，`items` 与完成度总数各算各的；原生 Android TV 端（`android/tvapp`）直接渲染 payload 的 `items`，因此天然按孩子过滤，v1.25.2 补了这两条链路的单测。电视端安装包（`resources/tv/GrowBuddyTV.apk`）由桌面端通过 adb 推给电视，v1.25.3 起打包前会用 `npm run tv:guard` 核对它与当前版本是否一致，不一致就先重打，避免出现「电脑升级了、电视还是旧版」（此前一直内置着 2026-12-14 的 1.16.23）。
 - 摄像头与书桌检查：go2rtc 本地直连米家摄像头，也支持手动 RTSP；内置 ffmpeg 抓帧。
 
 详见 [设备联动](devices.md)。
@@ -307,4 +307,5 @@ GrowBuddy（宝贝快长大）是面向小学生家庭的「课外打卡 + 勋�
 | 数据与关于 | 示例数据、数据存储、自动备份、版本与更新日志、应用更新 |
 
 电视投屏独立成组，是为了和「音箱播报」这类家庭设备区分开：它同时管 DLNA 看板推送和电视端 App 两条链路，入口集中在一处。
+
 

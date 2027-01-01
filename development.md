@@ -60,6 +60,7 @@ npm install
 | `npm run update:local` | 类型检查 → 单测 → 构建 → 打包 → 静默安装到本机 |
 | `npm run dev:mobile` | 手机 / 平板端浏览器预览：<http://localhost:5181> |
 | `npm run build:mobile` | 构建手机 / 平板端到 `dist-mobile/` |
+| `npm run tv:guard` | 校验 `resources/tv` 内置电视端 APK 与当前版本一致，不一致就重打（`dist` / `update:local` 已自动前置） |
 | `npm run android:sync` | 构建并同步到 Capacitor Android 工程 |
 | `npm run android:open` | 用 Android Studio 打开工程 |
 | `npm run android:apk` | 同步后由 `scripts/android-apk.mjs` 构建：Linux/macOS 用 `gradlew`，Windows 用 `gradlew.bat` |
@@ -203,4 +204,5 @@ npm test
 - [智能助手](assistant.md)
 - [家庭电视大屏](tv.md)（用户视角的电视端完整说明）
 - [设备联动](devices.md)（米家、电视投屏、摄像头要点）
+
 

@@ -148,6 +148,8 @@ scripts/                 图标生成、ffmpeg 下载、打包后处理、本地
 - **Android 原生测试**：在 `android/` 执行 `./gradlew :app:testDebugUnitTest`；`AppUpdatePluginTest` 只验证版本、SHA-256 与文件校验，不访问真实 Gitee。中文路径若导致测试运行器 `ClassNotFoundException`，可临时用 `subst` 映射为 ASCII 盘符后执行，不影响 APK 构建。
 - **端到端测试**：`e2e/` 下使用 `playwright-core` 驱动 Electron，覆盖启动、核心功能、古诗词史诗、星空史诗逐关 UI、Python 史诗、智能助手、电视投屏、数据迁移、必打卡、打卡项目适用孩子（`e2e/activity-scope.e2e.test.ts`：孩子端清单过滤 + 家长端范围文案 + 改回全家共用后库里 `childIds` 归一为 NULL）等场景；E2E 独立数据目录会禁用真实应用更新请求。
 - **e2e 与默认落点**：v1.24 起启动落点是 GrowBuddy 聊天页，`e2e/helpers.ts` 的 `waitForHome` 会先退出成长看板、必要时点「打卡」页签再等任务卡，`onboard`（引导建孩子）也走这条路径；写成「引导完直接等 `task-act-read`」会被聊天页卡住。首窗口冷启动导入旧数据会超过 30 秒，`firstPage` 因此给到 60 秒；`vitest.e2e.config.ts` 的默认单测超时放到 180 秒，避免机器忙时把「慢」判成「坏」。
+- **e2e 的清理与投屏拆套**：`e2e/setup.ts` 在每个 e2e 文件 `afterAll` 里清一次残留 `electron.exe`，否则前一文件留下的进程会把后面用例的启动拖到 25–45 秒（整套实测 3774 秒 → 2445 秒）。`e2e/tvcast.e2e.test.ts` 要真跑 ffmpeg 编 120 秒 4K 视频，满载时必然超时，已从默认套件 `exclude`，用 `npm run test:ui:tvcast`（独立 `vitest.e2e.tvcast.config.ts`，360 秒超时）单独跑；`mergeConfig` 与 CLI `--exclude` 都覆盖不了配置里的 include/exclude，必须用独立配置文件。
+- **4K 视频通道的超时**：`src/main/tvcast/encoder.ts` 给 ffmpeg 的超时是 `max(180s, duration*1200ms)`。旧值 `max(60s, duration*600ms)`（120 秒视频只给 72 秒）在本机满载时会超时，`publishDashboard` 把它当成「视频通道不可用」，整场投屏降级为图片且不再回试，表现出来就是「电视收不到看板视频」。改慢机器可容忍，但一旦真的降级仍然只走图片直到本次投屏结束。
 - **CI**：`.github/workflows/ci.yml` 对 push 与 PR 跑 `npm run typecheck` + 单测（只校验，不产出安装包）；macOS 打包与 Gitee 镜像另有独立工作流。
 - 提交改动前至少运行：
 

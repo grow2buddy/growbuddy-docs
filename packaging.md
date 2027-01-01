@@ -263,6 +263,7 @@ Capacitor 配置见 `capacitor.config.ts`（`appId`、`appName`、`webDir: dist-
 ## 发布前检查
 
 - `npm run typecheck` 与 `npm test` 通过；涉及界面/桌面能力时再跑 `npm run test:ui`。
+- 本次改动过 `src/shared/` 时，发版前必须同步服务端仓：在 `growbuddy-server` 仓根跑 `pwsh -File scripts/sync-shared.ps1 -MainRepo E:\products\宝贝快长大`（会重建 `shared-manifest.json` 并跑服务端 15 个测试文件），通过后提交并双推。服务端仓是共享层镜像，漏同步会静默漂移，2027-01-01 已踩过一次（镜像停在 `989e3cd`，落后 4 个文件 + 20 处改动）。
 - `build/` 下图标齐全，必要时已执行 `npm run icons`。
 - `resources/ffmpeg` 与 `resources/go2rtc` 已就绪（书桌检查与摄像头需要）。
 - `package.json` 版本号与更新日志 `src/renderer/src/lib/changelog.ts` 一致；Android `versionName` 同步，`versionCode` 必须高于上一版。
